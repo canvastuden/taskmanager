@@ -1,0 +1,187 @@
+TASK MANAGER APP FOR SOFTWARE COMPANY
+======================================
+Features List & Architecture Outline
+Version: 1.0
+Date: 2026-07-21
+
+================================================================================
+SECTION 1: FEATURES
+================================================================================
+
+CORE FEATURES:
+--------------
+1. User Authentication & Authorization
+   - Login/Register with email & password
+   - Role-based access (Admin, Manager, Developer, QA)
+   - Password hashing (bcrypt)
+   - JWT token-based sessions
+
+2. Project Management
+   - Create/Edit/Delete projects
+   - Project categories (Web, Mobile, API, DevOps, etc.)
+   - Project status tracking (Planning, Active, On Hold, Completed)
+   - Project team assignment
+   - Project timeline & milestones
+
+3. Task Management
+   - Create/Edit/Delete tasks
+   - Task priority levels (Critical, High, Medium, Low)
+   - Task status workflow (To Do, In Progress, In Review, Done)
+   - Task assignment to team members
+   - Due date tracking
+   - Estimated vs actual hours logging
+   - Task dependencies
+   - Subtasks/checklists
+   - File attachments
+   - Comments & discussion threads
+
+4. Sprint/Iteration Management (Agile)
+   - Sprint planning
+   - Sprint backlog
+   - Sprint duration configuration
+   - Sprint velocity tracking
+   - Burndown charts
+
+5. Team Collaboration
+   - Team member profiles
+   - @mentions in comments
+   - Activity feed/audit log
+   - Notifications (in-app + email)
+   - Real-time updates (WebSocket)
+
+6. Reporting & Analytics
+   - Task completion reports
+   - Time tracking reports
+   - Team performance metrics
+   - Export to PDF/CSV
+   - Dashboard with KPIs
+
+7. Search & Filtering
+   - Global search across tasks/projects
+   - Advanced filters (status, priority, assignee, date range)
+   - Saved filters/views
+   - Sort capabilities
+
+8. Settings & Configuration
+   - Company/organization settings
+   - Custom task fields
+   - Notification preferences
+   - Theme customization (Light/Dark)
+
+================================================================================
+SECTION 2: TECHNICAL ARCHITECTURE OUTLINE
+================================================================================
+
+TECH STACK:
+-----------
+Frontend: React.js / Next.js with TypeScript
+Backend: Node.js with Express / NestJS
+Database: MySQL
+Cache: Redis
+Auth: JWT + Simple Email/Password
+Real-time: WebSocket (Socket.io)
+File Storage: Cloudinary
+Deployment: VPS (DigitalOcean / Linode / AWS EC2)
+
+PROJECT STRUCTURE:
+------------------
+taskmanager/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── store/ (Redux/Zustand)
+│   │   ├── types/
+│   │   └── utils/
+│   ├── public/
+│   └── package.json
+│
+├── backend/
+│   ├── src/
+│   │   ├── modules/
+│   │   │   ├── auth/
+│   │   │   ├── users/
+│   │   │   ├── projects/
+│   │   │   ├── tasks/
+│   │   │   ├── teams/
+│   │   │   └── notifications/
+│   │   ├── common/
+│   │   ├── config/
+│   │   ├── database/
+│   │   └── middleware/
+│   └── package.json
+│
+├── ecosystem.config.js (PM2 for VPS)
+├── nginx.conf
+└── README.md
+
+DATABASE SCHEMA (Core Tables):
+-------------------------------
+- users (id, email, name, role, avatar, created_at)
+- projects (id, name, description, status, category, owner_id)
+- tasks (id, title, description, status, priority, project_id, assignee_id, due_date, estimated_hours, actual_hours)
+- comments (id, content, task_id, user_id)
+- attachments (id, filename, url, task_id)
+- sprints (id, name, start_date, end_date, project_id)
+- task_sprint (task_id, sprint_id)
+- activity_log (id, action, entity_type, entity_id, user_id, details)
+
+API ENDPOINTS (RESTful):
+-------------------------
+Auth:
+  POST /api/auth/register
+  POST /api/auth/login
+  POST /api/auth/logout
+  POST /api/auth/refresh
+
+Projects:
+  GET    /api/projects
+  POST   /api/projects
+  GET    /api/projects/:id
+  PUT    /api/projects/:id
+  DELETE /api/projects/:id
+
+Tasks:
+  GET    /api/tasks?projectId=&status=&priority=&assignee=
+  POST   /api/tasks
+  GET    /api/tasks/:id
+  PUT    /api/tasks/:id
+  DELETE /api/tasks/:id
+  POST   /api/tasks/:id/comments
+
+Users:
+  GET    /api/users
+  GET    /api/users/:id
+  PUT    /api/users/:id
+
+DEVELOPMENT PHASES:
+-------------------
+Phase 1 - Foundation (Week 1-2)
+  - Project setup & configuration
+  - Database schema & migrations
+  - Authentication system
+  - Basic UI framework
+
+Phase 2 - Core Features (Week 3-4)
+  - Project CRUD
+  - Task CRUD
+  - Basic filtering
+  - User management
+
+Phase 3 - Advanced Features (Week 5-6)
+  - Sprint management
+  - Comments & attachments
+  - Notifications
+  - Real-time updates
+
+Phase 4 - Polish & Deploy (Week 7-8)
+  - Reports & analytics
+  - Performance optimization
+  - Testing
+  - VPS Setup & Deployment (PM2 + Nginx)
+
+================================================================================
+END OF DOCUMENT
+================================================================================

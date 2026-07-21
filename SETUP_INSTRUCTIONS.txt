@@ -1,0 +1,154 @@
+TASK MANAGER - SETUP INSTRUCTIONS
+===================================
+
+PREREQUISITES
+-------------
+- Node.js 18+
+- MySQL 8+
+- npm or yarn
+
+DATABASE SETUP
+--------------
+1. Create MySQL database:
+   CREATE DATABASE taskmanager;
+
+2. Update backend/.env with your database credentials
+
+3. Run migrations:
+   cd backend
+   npm install
+   npm run migrate
+
+BACKEND SETUP
+-------------
+   cd backend
+   npm install
+   cp .env.example .env
+   # Edit .env with your configuration
+   npm run dev
+
+The API will run on http://localhost:5000
+
+FRONTEND SETUP
+--------------
+   cd frontend
+   npm install
+   npm run dev
+
+The app will run on http://localhost:3000
+
+ENVIRONMENT VARIABLES
+---------------------
+
+Backend (.env):
+   PORT=5000
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=your_password
+   DB_NAME=taskmanager
+   JWT_SECRET=your-secret-key
+   JWT_EXPIRES_IN=7d
+   CLOUDINARY_CLOUD_NAME=your-cloud-name
+   CLOUDINARY_API_KEY=your-api-key
+   CLOUDINARY_API_SECRET=your-api-secret
+
+Frontend:
+   NEXT_PUBLIC_API_URL=http://localhost:5000/api
+
+API ENDPOINTS
+-------------
+
+Auth:
+   POST /api/auth/register   - Register new user
+   POST /api/auth/login      - Login
+   GET  /api/auth/me         - Get current user
+
+Projects:
+   GET    /api/projects      - List projects
+   POST   /api/projects      - Create project
+   GET    /api/projects/:id  - Get project
+   PUT    /api/projects/:id  - Update project
+   DELETE /api/projects/:id  - Delete project
+
+Tasks:
+   GET    /api/tasks         - List tasks (with filters)
+   POST   /api/tasks         - Create task
+   GET    /api/tasks/:id     - Get task
+   PUT    /api/tasks/:id     - Update task
+   DELETE /api/tasks/:id     - Delete task
+
+Users:
+   GET /api/users            - List users
+   GET /api/users/:id        - Get user
+   PUT /api/users/:id        - Update user
+
+Notifications:
+   GET  /api/notifications                - List notifications
+   PUT  /api/notifications/:id/read       - Mark as read
+   PUT  /api/notifications/mark-all-read  - Mark all as read
+
+DEPLOYMENT (VPS)
+----------------
+
+Using PM2:
+   # Build backend
+   cd backend
+   npm run build
+
+   # Start with PM2
+   pm2 start dist/index.js --name taskmanager-api
+
+   # Build frontend
+   cd frontend
+   npm run build
+
+   # Start with PM2
+   pm2 start npm --name taskmanager-ui -- start
+
+Nginx Configuration:
+
+   server {
+       listen 80;
+       server_name your-domain.com;
+
+       location / {
+           proxy_pass http://localhost:3000;
+           proxy_http_version 1.1;
+           proxy_set_header Upgrade $http_upgrade;
+           proxy_set_header Connection 'upgrade';
+           proxy_set_header Host $host;
+           proxy_cache_bypass $http_upgrade;
+       }
+
+       location /api {
+           proxy_pass http://localhost:5000;
+           proxy_http_version 1.1;
+           proxy_set_header Upgrade $http_upgrade;
+           proxy_set_header Connection 'upgrade';
+           proxy_set_header Host $host;
+           proxy_cache_bypass $http_upgrade;
+       }
+   }
+
+QUICK START
+-----------
+1. Create MySQL database: CREATE DATABASE taskmanager;
+2. Edit backend/.env with your DB credentials
+3. cd backend && npm install && npm run migrate && npm run dev
+4. cd frontend && npm install && npm run dev
+5. Open http://localhost:3000
+6. Register a new account
+7. Start creating projects and tasks!
+
+TECH STACK
+----------
+Frontend: Next.js 14, React, TypeScript, Tailwind CSS
+Backend: Node.js, Express, TypeScript
+Database: MySQL
+Auth: JWT (JSON Web Tokens)
+File Storage: Cloudinary
+
+LICENSE
+-------
+MIT

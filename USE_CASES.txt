@@ -1,0 +1,233 @@
+TASK MANAGER - USE CASES
+=========================
+
+VERSION: 1.0
+DATE: 2026-07-21
+
+================================================================================
+USE CASE 1: USER REGISTRATION & LOGIN
+================================================================================
+
+ACTOR: New User
+PRECONDITION: User has valid email address
+FLOW:
+  1. User navigates to registration page
+  2. User enters name, email, password
+  3. User confirms password
+  4. System validates input
+  5. System checks email uniqueness
+  6. System hashes password
+  7. System creates user account
+  8. System generates JWT token
+  9. System redirects to dashboard
+POSTCONDITION: User is authenticated and can access the app
+
+ALTERNATIVE FLOWS:
+  - Email already exists: Show error message
+  - Passwords don't match: Show validation error
+  - Invalid email format: Show validation error
+
+================================================================================
+USE CASE 2: CREATE PROJECT
+================================================================================
+
+ACTOR: Project Manager / Team Lead
+PRECONDITION: User is logged in
+FLOW:
+  1. User clicks "New Project" button
+  2. User fills in project details:
+     - Name (required)
+     - Description
+     - Category
+     - Status
+     - Start date
+     - End date
+  3. User submits form
+  4. System validates input
+  5. System creates project
+  6. System adds user as project lead
+  7. System logs activity
+  8. System shows success message
+  9. System redirects to project list
+POSTCONDITION: Project is created and visible to the user
+
+ALTERNATIVE FLOWS:
+  - Validation fails: Show error messages
+  - Server error: Show generic error
+
+================================================================================
+USE CASE 3: CREATE TASK
+================================================================================
+
+ACTOR: Developer / Team Member
+PRECONDITION: User is logged in, project exists
+FLOW:
+  1. User navigates to tasks page
+  2. User clicks "New Task" button
+  3. User fills in task details:
+     - Title (required)
+     - Description
+     - Project (required)
+     - Assignee
+     - Status
+     - Priority
+     - Due date
+     - Estimated hours
+  4. User submits form
+  5. System validates input
+  6. System creates task
+  7. System logs activity
+  8. System shows success message
+  9. System updates task list
+POSTCONDITION: Task is created and visible in the task board
+
+ALTERNATIVE FLOWS:
+  - No projects exist: Prompt to create project first
+  - Validation fails: Show error messages
+
+================================================================================
+USE CASE 4: UPDATE TASK STATUS
+================================================================================
+
+ACTOR: Developer / QA
+PRECONDITION: Task exists, user has access
+FLOW:
+  1. User views task list or task board
+  2. User selects new status from dropdown
+  3. System updates task status
+  4. System logs activity
+  5. System updates UI
+POSTCONDITION: Task status is updated
+
+ALTERNATIVE FLOWS:
+  - Invalid status: Reject update
+  - Server error: Show error, revert change
+
+================================================================================
+USE CASE 5: ADD TEAM MEMBER TO PROJECT
+================================================================================
+
+ACTOR: Project Lead / Admin
+PRECONDITION: User is project lead or admin
+FLOW:
+  1. User navigates to project detail
+  2. User clicks "Add Member" button
+  3. System shows list of available users
+  4. User selects a user
+  5. User clicks "Add"
+  6. System adds user to project
+  7. System logs activity
+  8. System shows success message
+  9. System updates member list
+POSTCONDITION: Team member is added to project
+
+ALTERNATIVE FLOWS:
+  - User already a member: Show info message
+  - No users available: Show empty state
+
+================================================================================
+USE CASE 6: ADD COMMENT TO TASK
+================================================================================
+
+ACTOR: Team Member
+PRECONDITION: Task exists, user has access
+FLOW:
+  1. User opens task detail
+  2. User types comment
+  3. User clicks "Add Comment"
+  4. System saves comment
+  5. System updates comment list
+  6. System shows success message
+POSTCONDITION: Comment is added and visible
+
+ALTERNATIVE FLOWS:
+  - Empty comment: Show validation error
+  - Server error: Show error message
+
+================================================================================
+USE CASE 7: SEARCH AND FILTER TASKS
+================================================================================
+
+ACTOR: Any User
+PRECONDITION: User is logged in
+FLOW:
+  1. User navigates to tasks page
+  2. User enters search term
+  3. System filters tasks by title/description
+  4. User selects filter options:
+     - Project
+     - Status
+     - Priority
+  5. System applies filters
+  6. System displays filtered results
+POSTCONDITION: User sees relevant tasks
+
+ALTERNATIVE FLOWS:
+  - No results: Show empty state
+  - Clear filters: Show all tasks
+
+================================================================================
+USE CASE 8: VIEW DASHBOARD
+================================================================================
+
+ACTOR: Any User
+PRECONDITION: User is logged in
+FLOW:
+  1. User navigates to dashboard
+  2. System loads user's projects
+  3. System loads user's tasks
+  4. System calculates statistics:
+     - Total projects
+     - Completed tasks
+     - In progress tasks
+     - Overdue tasks
+  5. System displays dashboard
+POSTCONDITION: User sees overview of work
+
+ALTERNATIVE FLOWS:
+  - No data: Show empty states
+  - Load error: Show error message
+
+================================================================================
+USE CASE 9: MANAGE NOTIFICATIONS
+================================================================================
+
+ACTOR: Any User
+PRECONDITION: User has notifications
+FLOW:
+  1. User clicks notification bell
+  2. System shows notification list
+  3. User reads notifications
+  4. User clicks "Mark as Read"
+  5. System updates notification status
+  6. User clicks "Mark All as Read"
+  7. System marks all as read
+POSTCONDITION: Notifications are marked as read
+
+ALTERNATIVE FLOWS:
+  - No notifications: Show empty state
+
+================================================================================
+USE CASE 10: DELETE PROJECT
+================================================================================
+
+ACTOR: Project Owner / Admin
+PRECONDITION: User owns the project or is admin
+FLOW:
+  1. User navigates to project
+  2. User clicks delete button
+  3. System shows confirmation dialog
+  4. User confirms deletion
+  5. System deletes project
+  6. System deletes associated tasks
+  7. System logs activity
+  8. System redirects to projects list
+POSTCONDITION: Project is deleted
+
+ALTERNATIVE FLOWS:
+  - User cancels: No action taken
+  - Server error: Show error message
+
+================================================================================
+TOTAL USE CASES: 10
+================================================================================
